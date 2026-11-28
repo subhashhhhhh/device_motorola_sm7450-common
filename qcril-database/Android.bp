@@ -1,0 +1,15 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "qcrilNrDb_vendor",
+    filename: "qcrilNr.db",
+    src: "qcrilNr.db",
+    relative_install_path: "qcril_database",
+    vendor: true,
+    required: [
+        "13.1_config.sql",
+    ],
+}

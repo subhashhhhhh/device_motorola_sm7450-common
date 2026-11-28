@@ -1,0 +1,1 @@
+allow rild vendor_sysfs_wlan_elna:file rw_file_perms;

@@ -1,0 +1,1 @@
+genfscon sysfs /devices/platform/soc/soc:wlan_elna    u:object_r:vendor_sysfs_wlan_elna:s0

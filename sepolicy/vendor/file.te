@@ -1,0 +1,6 @@
+# charge_only_mode
+type chargeonly_data_file, file_type, data_file_type;
+type persist_chargeonly_file, file_type, data_file_type;
+
+# WLAN eLNA
+type vendor_sysfs_wlan_elna, fs_type, sysfs_type;
