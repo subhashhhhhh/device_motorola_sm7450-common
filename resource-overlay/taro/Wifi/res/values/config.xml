@@ -29,15 +29,15 @@
     <bool name="config_wifiSoftapHeTwtSupported">true</bool>
 
     <!-- Wifi driver supports 6GHz band for softap when chip support 6GHz -->
-    <bool name="config_wifiSoftap6ghzSupported">true</bool>
+    <bool name="config_wifiSoftap6ghzSupported">false</bool>
 
     <!-- Indicates that bridged AP mode is supported on this device provided that
      the device interface combination allows for it -->
-    <bool name="config_wifiBridgedSoftApSupported">true</bool>
+    <bool name="config_wifiBridgedSoftApSupported">false</bool>
 
     <!-- Indicates that STA + bridged AP concurrency mode is supported on this device provided
      that the device interface combination allows for it-->
-    <bool name="config_wifiStaWithBridgedSoftApConcurrencySupported">true</bool>
+    <bool name="config_wifiStaWithBridgedSoftApConcurrencySupported">false</bool>
 
     <!-- Configure wifi tcp buffersizes in the form:
          rmem_min,rmem_def,rmem_max,wmem_min,wmem_def,wmem_max -->

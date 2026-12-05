@@ -50,6 +50,16 @@ using ::android::hardware::biometrics::fingerprint::V2_1::FingerprintError;
 
 static std::atomic<uint64_t> sFingerDownSeq{0};
 
+class GoodixDeathRecipient : public android::hardware::hidl_death_recipient {
+  public:
+    void serviceDied(uint64_t, const android::wp<android::hidl::base::V1_0::IBase> &) override {
+        LOG(ERROR) << "goodix_hal died; restarting V2_3 wrapper so V2_3 re-claims default";
+        _exit(1);
+    }
+};
+
+static sp<GoodixDeathRecipient> sGoodixDeathRecipient = new GoodixDeathRecipient();
+
 class FodClientCallback : public IBiometricsFingerprintClientCallback {
   public:
     FodClientCallback(const sp<BiometricsFingerprint> &parent,
@@ -200,6 +210,9 @@ void BiometricsFingerprint::enableHighBrightFod() {
 
 BiometricsFingerprint::BiometricsFingerprint() {
     biometrics_2_1_service = IBiometricsFingerprint_2_1::getService();
+    if (biometrics_2_1_service != nullptr) {
+        biometrics_2_1_service->linkToDeath(sGoodixDeathRecipient, 0);
+    }
     mMotoFingerprint = IMotoFingerPrint::getService();
 
     hbmFodEnabled = false;

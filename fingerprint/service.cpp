@@ -16,6 +16,8 @@
 
 #include <android-base/logging.h>
 #include <hidl/HidlTransportSupport.h>
+#include <chrono>
+#include <thread>
 
 #include "BiometricsFingerprint.h"
 
@@ -30,6 +32,9 @@ using android::status_t;
 
 int main() {
     android::sp<IBiometricsFingerprint> service = new BiometricsFingerprint();
+
+    // Ensure goodix_hal has finished registering all HIDL interfaces before we claim V2_3 default
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
     configureRpcThreadpool(1, true);
 
