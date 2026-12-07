@@ -160,8 +160,8 @@ ifneq (,$(AVB_CUSTOM_KEY_PATH))
 BOARD_AVB_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
 BOARD_AVB_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
 else
-AVB_CUSTOM_ALGORITHM := SHA256_RSA2048
-AVB_CUSTOM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+AVB_CUSTOM_ALGORITHM := SHA256_RSA4096
+AVB_CUSTOM_KEY_PATH := .keys/avb.pem
 endif
 
 ifneq ($(WITH_AVB),true)
@@ -172,7 +172,6 @@ BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
@@ -192,3 +191,10 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # inherit from the proprietary version
 include vendor/motorola/sm7450-common/BoardConfigVendor.mk
+
+# Release AVB key. Private key lives outside the tree at <source root>/.keys/avb.pem
+BOARD_AVB_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_KEY_PATH := .keys/avb.pem
+
+# Prebuilt kernel UAPI headers (Moto kernel-msm MMI-W1UWS36H.76-48-3 + CLO taro display)
+TARGET_PREBUILT_KERNEL_HEADERS := device/motorola/tank-kernel/kernel-headers.tar.gz
