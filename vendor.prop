@@ -326,3 +326,6 @@ wifi.aware.interface=wifi-aware0
 
 # ZRAM
 ro.vendor.zram.swapon=true
+
+# Kernel security patch (GKI 5.10.237 ab15938402)
+ro.vendor.kernel.security_patch=2026-09-05
