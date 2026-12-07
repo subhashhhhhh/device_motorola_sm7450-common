@@ -35,3 +35,6 @@ persist.vendor.sensors.enable.mag_filter=true
 
 # Vendor
 ro.vendor.qti.va_aosp.support=1
+
+# OEM Unlock (needed to re-unlock after relock)
+ro.oem_unlock_supported=1
