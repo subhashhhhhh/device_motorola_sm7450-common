@@ -164,9 +164,7 @@ AVB_CUSTOM_ALGORITHM := SHA256_RSA4096
 AVB_CUSTOM_KEY_PATH := .keys/avb.pem
 endif
 
-ifneq ($(WITH_AVB),true)
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
-endif
+# Release builds are relocked: never disable verification (flags 3 = unbootable on a locked bootloader).
 BOARD_AVB_VBMETA_SYSTEM := system system_ext product
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
