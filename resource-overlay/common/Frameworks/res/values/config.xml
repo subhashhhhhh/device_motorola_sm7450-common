@@ -150,4 +150,8 @@
 
     <!-- Whether to select voice/data/sms preference without user confirmation -->
     <bool name="config_voice_data_sms_auto_fallback">true</bool>
+
+    <!-- Deep Doze without motion sensor gating (from ajimsjames voltage-6.0) -->
+    <bool name="config_autoPowerModeUseMotionSensor">false</bool>
+    <bool name="config_autoPowerModePrefetchLocation">false</bool>
 </resources>
