@@ -78,6 +78,9 @@ BOARD_KERNEL_CMDLINE += \
     kswapd_per_node=1 \
     firmware_class.path=/data/vendor/param/firmware \
     sysctl.kernel.firmware_config.force_sysfs_fallback=1 \
+    init_on_free=1 \
+    slab_nomerge \
+    page_alloc.shuffle=1 \
     bootconfig
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
