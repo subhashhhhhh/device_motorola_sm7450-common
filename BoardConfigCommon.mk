@@ -81,6 +81,7 @@ BOARD_KERNEL_CMDLINE += \
     init_on_free=1 \
     slab_nomerge \
     page_alloc.shuffle=1 \
+    log_buf_len=2M \
     bootconfig
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
