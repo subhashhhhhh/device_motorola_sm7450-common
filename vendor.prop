@@ -133,8 +133,8 @@ vendor.qcom.bluetooth.soc=hastings
 
 # Camera
 camera.disable_zsl_mode=1
-persist.vendor.camera.privapp.list=com.stark.camera,org.lineageos.aperture,com.google.android.GoogleCamera
-vendor.camera.aux.packagelist=com.stark.camera,org.lineageos.aperture,com.google.android.GoogleCamera
+persist.vendor.camera.privapp.list=com.stark.camera
+vendor.camera.aux.packagelist=com.stark.camera
 
 # CNE
 persist.vendor.cne.feature=1
