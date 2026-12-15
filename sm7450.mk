@@ -163,7 +163,18 @@ PRODUCT_ENABLE_UFFD_GC := true
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/module/qpnp_adaptive_charge/parameters/charging_enabled)
+# StarkOS v18: charging control through the pmic_glink battery_charger node. WRITE-ONLY node:
+# 1 = charging off (bypass: USB powers the phone, battery idle, driver reports "Not charging"),
+# 0 = charging on. Toggle + bypass are the HAL defaults. Reads fail (EACCES), so the health HAL
+# caches the last written value.
+# Node ownership (system) comes from init.mmi.rc, its label (vendor_sysfs_battery_supply, which the
+# health HAL domain may write) from hardware/motorola/sepolicy. Never use force_charger_suspend
+# (cuts input, phone drains, status lies).
+# (the path contains commas, which would otherwise split the $(call) arguments)
+STARKOS_COMMA := ,
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/devices/platform/soc/soc:qcom$(STARKOS_COMMA)pmic_glink/soc:qcom$(STARKOS_COMMA)pmic_glink:qcom$(STARKOS_COMMA)battery_charger/force_charging_disable)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
 
 # LiveDisplay
 PRODUCT_PACKAGES += \
